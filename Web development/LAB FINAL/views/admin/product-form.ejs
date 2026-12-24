@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+  <main class="catalog-section admin-form-page">
+    <%- include('../partials/admin-bar', { heading }) %>
+    <%- include('../partials/messages', { list: errors, type: 'error' }) %>
+
+    <%# Price and stock are text inputs so that a wrong value such as "abc" stays visible. %>
+    <form action="<%= action %>" method="post" class="stacked-form">
+      <div class="form-field">
+        <label for="name" class="label-text">Name</label>
+        <input type="text" id="name" name="name" value="<%= values.name %>">
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="price" class="label-text">Price (USD)</label>
+          <input type="text" inputmode="decimal" id="price" name="price" value="<%= values.price %>">
+        </div>
+        <div class="form-field">
+          <label for="stock" class="label-text">Stock</label>
+          <input type="text" inputmode="numeric" id="stock" name="stock" value="<%= values.stock %>">
+        </div>
+        <div class="form-field">
+          <label for="category" class="label-text">Category</label>
+          <select id="category" name="category">
+            <option value="">Choose a category</option>
+            <% categories.forEach((name) => { %>
+            <option value="<%= name %>" <%= values.category === name ? 'selected' : '' %>><%= name %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="image" class="label-text">Image URL</label>
+        <input type="text" id="image" name="image" value="<%= values.image %>">
+      </div>
+
+      <div class="form-field">
+        <label for="description" class="label-text">Description</label>
+        <textarea id="description" name="description" rows="5"><%= values.description %></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="solid-btn">Save product</button>
+        <a href="/admin/products" class="add-to-cart-btn">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>

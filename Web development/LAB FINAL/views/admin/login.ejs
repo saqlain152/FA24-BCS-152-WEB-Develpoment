@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+
+  <main class="catalog-section admin-form-page">
+    <%- include('../partials/admin-bar', { heading: 'Admin Login' }) %>
+    <%- include('../partials/messages', { list: errors, type: 'error' }) %>
+
+    <form action="/admin/login" method="post" class="stacked-form">
+      <div class="form-field">
+        <label for="password" class="label-text">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" autofocus>
+      </div>
+      <button type="submit" class="solid-btn">Log in</button>
+    </form>
+  </main>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>

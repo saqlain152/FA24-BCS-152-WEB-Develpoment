@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+  <main class="catalog-section">
+    <%- include('../partials/admin-bar', { heading: 'Products' }) %>
+    <%- include('../partials/messages', { list: success, type: 'success' }) %>
+
+    <div class="admin-toolbar">
+      <p class="result-count"><%= products.length %> products</p>
+      <a href="/admin/products/new" class="solid-btn">Add new product</a>
+    </div>
+
+    <% if (products.length === 0) { %>
+    <p class="empty-message">No products available</p>
+    <% } else { %>
+    <div class="table-scroll">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach((product) => { %>
+          <tr>
+            <td class="name-cell"><a href="/products/<%= product.id %>"><%= product.name %></a></td>
+            <td><%= product.category %></td>
+            <td><%= formatPrice(product.price) %></td>
+            <td><%= product.stock %></td>
+            <td>
+              <div class="row-actions">
+                <a href="/admin/products/<%= product.id %>/edit" class="filter-pill">Edit</a>
+                <form action="/admin/products/<%= product.id %>/delete" method="post" onsubmit="return confirm('Delete this product?')">
+                  <button type="submit" class="filter-pill">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </main>
+
+<%- include('../partials/footer') %>
+
+</body>
+</html>

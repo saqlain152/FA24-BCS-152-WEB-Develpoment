@@ -1,0 +1,25 @@
+<article class="product-card">
+  <a href="/products/<%= product.id %>" class="card-image-box">
+    <% if (product.stock === 0) { %>
+    <span class="badge">Out of stock</span>
+    <% } else if (product.stock < lowStockLimit) { %>
+    <span class="badge">Low stock</span>
+    <% } %>
+    <% if (product.image) { %>
+    <img src="<%= product.image %>" alt="<%= product.name %>">
+    <% } else { %>
+    <span class="kith-boxed-logo">KITH</span>
+    <% } %>
+    <div class="quick-add-overlay">
+      <span>Quick View &bull; <%= formatPrice(product.price) %></span>
+    </div>
+  </a>
+  <div class="card-info">
+    <span class="card-category"><%= product.category %></span>
+    <h3 class="card-title"><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+    <div class="card-bottom">
+      <span class="card-price"><%= formatPrice(product.price) %></span>
+      <a href="/products/<%= product.id %>" class="add-to-cart-btn">Add to Cart</a>
+    </div>
+  </div>
+</article>

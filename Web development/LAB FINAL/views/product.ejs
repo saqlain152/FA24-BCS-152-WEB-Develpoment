@@ -1,0 +1,173 @@
+<%- include('partials/header') %>
+
+  <!-- ================= BREADCRUMBS ================= -->
+  <nav class="breadcrumb-nav">
+    <div class="breadcrumb-container">
+      <a href="/">Home</a>
+      <span class="divider">/</span>
+      <a href="/#products">New Arrivals</a>
+      <span class="divider">/</span>
+      <span class="current"><%= product.name %></span>
+    </div>
+  </nav>
+
+  <!-- ================= SINGLE PRODUCT DETAIL LAYOUT ================= -->
+  <main class="product-detail-container">
+    <div class="product-detail-layout">
+      
+      <!-- LEFT: PRODUCT IMAGE FROM THE DATABASE -->
+      <section class="product-gallery">
+        <div class="main-image-frame">
+          <% if (product.image) { %>
+          <img id="pdp-img" src="<%= product.image %>" alt="<%= product.name %>" class="main-product-img">
+          <% } else { %>
+          <span class="kith-boxed-logo">KITH</span>
+          <% } %>
+        </div>
+
+        <% if (product.image) { %>
+        <!-- 3 Supplementary Angle Views -->
+        <div class="gallery-thumbnails">
+          <div class="thumb-box active" onclick="swapImage(this)">
+            <img id="thumb-1" src="<%= product.image %>" alt="Angle 1">
+          </div>
+          <div class="thumb-box" onclick="swapImage(this)">
+            <img id="thumb-2" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=400&q=80" alt="Angle 2">
+          </div>
+          <div class="thumb-box" onclick="swapImage(this)">
+            <img id="thumb-3" src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=400&q=80" alt="Angle 3">
+          </div>
+        </div>
+        <% } %>
+      </section>
+
+      <!-- RIGHT: STICKY BUY PANEL (Screenshot 4 Match) -->
+      <section class="product-buy-panel">
+        <div class="product-header-block">
+          <h1 class="pdp-title"><%= product.name %></h1>
+          <div class="pdp-price"><%= formatPrice(product.price) %></div>
+          <div class="pdp-colour">Category: <span><%= product.category %></span></div>
+        </div>
+
+        <!-- Size Selector -->
+        <div class="pdp-section">
+          <div class="size-header">
+            <span class="label-text">Size</span>
+            <a href="#" class="size-guide-link">Size Guide</a>
+          </div>
+
+          <div class="size-options-grid">
+            <button type="button" class="size-pill" onclick="selectSize(this)">S</button>
+            <button type="button" class="size-pill active" onclick="selectSize(this)">M</button>
+            <button type="button" class="size-pill" onclick="selectSize(this)">L</button>
+            <button type="button" class="size-pill" onclick="selectSize(this)">XL</button>
+            <button type="button" class="size-pill" onclick="selectSize(this)">XXL</button>
+          </div>
+        </div>
+
+        <!-- Quantity Selector -->
+        <div class="pdp-section">
+          <label for="quantity-input" class="label-text">Quantity</label>
+          <div class="quantity-stepper">
+            <button type="button" class="stepper-btn" onclick="stepQty(-1)">&minus;</button>
+            <input id="quantity-input" type="number" value="1" min="1" max="5" readonly>
+            <button type="button" class="stepper-btn" onclick="stepQty(1)">&plus;</button>
+          </div>
+        </div>
+
+        <!-- Primary Add to Cart Button -->
+        <div class="pdp-actions">
+          <% if (product.stock > 0) { %>
+          <button type="button" class="add-to-cart-large" onclick="alert('Added item to cart!')">
+            Add to Cart
+          </button>
+          <% } else { %>
+          <button type="button" class="add-to-cart-large" disabled>Sold Out</button>
+          <% } %>
+        </div>
+
+        <!-- Stock Status -->
+        <div class="pdp-status">
+          <div class="stock-indicator">
+            <% if (product.stock > 0) { %>
+            <span class="status-dot"></span>
+            <span>In stock — Dispatched within 24 Hours from SoHo, NYC</span>
+            <% if (product.stock < lowStockLimit) { %>
+            <span class="stock-label">Low stock</span>
+            <% } %>
+            <% } else { %>
+            <span class="status-dot sold-out"></span>
+            <span>Out of stock</span>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Product Accordions -->
+        <div class="product-accordions">
+          <details open>
+            <summary>Description &amp; Fit</summary>
+            <p><%= product.description %></p>
+          </details>
+
+          <details>
+            <summary>Materials &amp; Care</summary>
+            <ul>
+              <li>Materials are listed on the label inside each piece</li>
+              <li>Follow the care symbols on the label</li>
+              <li>Store away from direct sunlight and moisture</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>Shipping &amp; Complimentary Returns</summary>
+            <p>
+              Free standard shipping on orders over $150. Returns accepted within 14 days of delivery with original security tags attached.
+            </p>
+          </details>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Related Products -->
+    <% if (related.length > 0) { %>
+    <section class="related-section">
+      <h2 class="related-title">Complete The Look</h2>
+      <div class="product-grid">
+        <% related.forEach((item) => { %>
+        <%- include('partials/product-card', { product: item }) %>
+        <% }) %>
+      </div>
+    </section>
+    <% } %>
+  </main>
+
+<%- include('partials/footer') %>
+
+  <!-- Size, quantity and thumbnail buttons -->
+  <script>
+    // Size Selection Handler
+    function selectSize(btn) {
+      document.querySelectorAll('.size-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Quantity Stepper Handler
+    function stepQty(amount) {
+      const input = document.getElementById('quantity-input');
+      let val = parseInt(input.value) + amount;
+      if (val >= 1 && val <= 5) input.value = val;
+    }
+
+    // Thumbnail Swap Handler
+    function swapImage(box) {
+      document.querySelectorAll('.thumb-box').forEach(b => b.classList.remove('active'));
+      box.classList.add('active');
+      const clickedSrc = box.querySelector('img').src;
+      document.getElementById('pdp-img').src = clickedSrc;
+    }
+  </script>
+
+</body>
+</html>

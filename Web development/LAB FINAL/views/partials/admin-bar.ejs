@@ -1,0 +1,11 @@
+<div class="catalog-header">
+  <div>
+    <span class="section-tag">STORE ADMIN</span>
+    <h1 class="section-title"><%= heading %></h1>
+  </div>
+  <% if (isAdmin) { %>
+  <form action="/admin/logout" method="post">
+    <button type="submit" class="filter-pill">Logout</button>
+  </form>
+  <% } %>
+</div>

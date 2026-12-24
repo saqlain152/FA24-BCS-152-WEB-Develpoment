@@ -1,0 +1,87 @@
+<%
+  // The home page passes isHome: true. Every other page gets the white header.
+  const isHome = locals.isHome || false;
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <% if (!isHome) { %>
+  <!-- ================= TOP ANNOUNCEMENT BAR ================= -->
+  <aside class="top-announcement-bar">
+    <div class="announcement-content">
+      <span class="desktop-only">COMPLIMENTARY DOMESTIC DISPATCH ON ORDERS OVER $150</span>
+      <span>KITH WINTER 2026 EDITORIAL &bull; THE SOHO ARCHIVE</span>
+      <span class="desktop-only">USD ($)</span>
+    </div>
+  </aside>
+  <% } %>
+
+  <!-- ================= KITH HEADER (transparent over the home page banner, white on other pages) ================= -->
+  <header class="site-header <%= isHome ? 'transparent-header' : '' %>">
+    <div class="header-inner">
+      
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-menu-btn" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Left Nav Links (Screenshot 2 Match) -->
+      <nav class="nav-left">
+        <a href="/#products">NEW</a>
+        <a href="/#products">MENS</a>
+        <a href="/#products">WOMENS</a>
+        <a href="/#products">KIDS</a>
+      </nav>
+
+      <!-- Center Boxed Logo (Screenshot 2 Match) -->
+      <div class="logo-container">
+        <a href="/" class="kith-boxed-logo">KITH</a>
+      </div>
+
+      <!-- Right Nav & Utility Icons -->
+      <div class="nav-right">
+        <a href="/#editorial" class="hospitality-link">HOSPITALITY</a>
+        
+        <!-- Profile Icon -->
+        <a href="/admin/login" class="icon-btn" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:20px;height:20px;display:block;">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+
+        <a href="/#products" class="icon-btn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:20px;height:20px;display:block;">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
+
+        <a href="/#products" class="cart-btn" aria-label="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:20px;height:20px;display:block;">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+
+    </div>
+  </header>

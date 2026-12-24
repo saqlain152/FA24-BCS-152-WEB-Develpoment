@@ -1,0 +1,21 @@
+<nav class="pagination" aria-label="Product pages">
+  <% if (page > 1) { %>
+  <a href="<%= linkTo({ page: page - 1 }) %>" class="filter-pill" rel="prev">Previous</a>
+  <% } else { %>
+  <span class="filter-pill disabled">Previous</span>
+  <% } %>
+
+  <% for (let number = 1; number <= totalPages; number++) { %>
+  <% if (number === page) { %>
+  <span class="filter-pill active" aria-current="page"><%= number %></span>
+  <% } else { %>
+  <a href="<%= linkTo({ page: number }) %>" class="filter-pill"><%= number %></a>
+  <% } %>
+  <% } %>
+
+  <% if (page < totalPages) { %>
+  <a href="<%= linkTo({ page: page + 1 }) %>" class="filter-pill" rel="next">Next</a>
+  <% } else { %>
+  <span class="filter-pill disabled">Next</span>
+  <% } %>
+</nav>

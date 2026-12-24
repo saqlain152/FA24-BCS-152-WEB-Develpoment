@@ -1,0 +1,8 @@
+<%# list: the messages to show, type: "success" or "error" %>
+<% if (list.length > 0) { %>
+<ul class="notice <%= type %>" role="status">
+  <% list.forEach((message) => { %>
+  <li><%= message %></li>
+  <% }) %>
+</ul>
+<% } %>
