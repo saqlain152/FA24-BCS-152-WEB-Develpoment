@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Product Search | Kith</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="logo">KITH</span>
+    <nav><a href="stepper.html">Stepper</a><a href="search.html" aria-current="page">Search</a><a href="email.html">Email</a></nav>
+  </header>
+
+  <main>
+    <h1>Live Product Search</h1>
+    <label for="search">Search</label>
+    <input type="search" id="search" placeholder="Product name" autocomplete="off">
+    <ul id="list"></ul>
+    <p id="empty" class="empty" hidden>No products match your search</p>
+  </main>
+
+  <script src="search.js"></script>
+</body>
+</html>
