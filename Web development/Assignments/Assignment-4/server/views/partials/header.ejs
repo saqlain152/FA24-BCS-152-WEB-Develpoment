@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+
+  <!-- Google Fonts (Inter + Playfair Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: "#c32b20"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-white text-neutral-950 antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+  <!-- Top Announcement Bar -->
+  <aside class="bg-neutral-950 text-neutral-300 text-[11px] font-medium tracking-[0.15em] uppercase px-4 py-2 relative z-[1001]">
+    <div class="max-w-[1480px] mx-auto flex justify-between items-center">
+      <span class="hidden md:inline">KITH NYC ARCHIVAL COLLECTION</span>
+      <span class="mx-auto md:mx-0 text-center">COMPLIMENTARY DOMESTIC DISPATCH ON ORDERS OVER $150 &bull; SPRING 2026</span>
+      <span class="hidden md:inline">USD ($)</span>
+    </div>
+  </aside>
+
+  <!-- Header & Navigation -->
+  <header id="site-header" class="site-header <%= typeof transparentHeader !== 'undefined' && transparentHeader ? 'transparent-header' : 'sticky top-0 bg-white/95 backdrop-blur border-b border-neutral-200 text-neutral-950' %> z-[1000] transition-all duration-300">
+    <div class="max-w-[1480px] mx-auto px-4 sm:px-7 h-[72px] flex items-center justify-between">
+
+      <!-- Left: Mobile Hamburger + Desktop Navigation -->
+      <div class="flex items-center gap-4 h-full">
+        <button id="mobile-menu-toggle" type="button" aria-label="Toggle Navigation" aria-expanded="false" class="md:hidden flex flex-col gap-1.5 w-6 py-1.5 cursor-pointer">
+          <span class="block h-0.5 w-full bg-current transition-transform"></span>
+          <span class="block h-0.5 w-full bg-current transition-opacity"></span>
+          <span class="block h-0.5 w-full bg-current transition-transform"></span>
+        </button>
+
+        <nav class="hidden md:flex items-center h-full gap-5 lg:gap-6 text-[11px] font-semibold tracking-[0.18em]" aria-label="Main Navigation">
+          <a href="/#products" class="py-1.5 border-b-2 border-transparent hover:border-current transition">NEW</a>
+          <a href="/?category=Apparel#products" class="py-1.5 border-b-2 border-transparent hover:border-current transition">APPAREL</a>
+          <a href="/?category=Outerwear#products" class="py-1.5 border-b-2 border-transparent hover:border-current transition">OUTERWEAR</a>
+          <a href="/?category=Footwear#products" class="py-1.5 border-b-2 border-transparent hover:border-current transition">FOOTWEAR</a>
+
+          <!-- Shop by Category Mega-Menu -->
+          <div class="nav-item-mega static h-full flex items-center">
+            <a href="/#products" class="inline-flex items-center gap-1 py-1.5 border-b-2 border-transparent hover:text-accent hover:border-accent transition whitespace-nowrap">
+              SHOP BY CATEGORY <span class="text-[9px]">&#9662;</span>
+            </a>
+
+            <div class="mega-panel hidden absolute top-full left-0 right-0 w-full bg-white text-neutral-950 border-t border-neutral-200 border-b-[3px] border-b-accent shadow-2xl z-[9999]" role="region" aria-label="Shop by Category">
+              <div class="max-w-[1440px] mx-auto px-8 py-9 grid grid-cols-4 gap-8">
+                <div>
+                  <h4 class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-accent mb-3.5 pb-1.5 border-b border-neutral-100">Footwear Collabs</h4>
+                  <ul class="space-y-2.5 text-[13px] text-neutral-700 font-normal tracking-normal">
+                    <li><a href="/?category=Footwear#products" class="hover:text-accent hover:pl-1 transition-all block">Salomon XT-4 OG</a></li>
+                    <li><a href="/?category=Footwear#products" class="hover:text-accent hover:pl-1 transition-all block">Vintage Court Classic Low</a></li>
+                    <li><a href="/?category=Footwear#products" class="hover:text-accent hover:pl-1 transition-all block">All Collaborative Footwear</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-accent mb-3.5 pb-1.5 border-b border-neutral-100">Outerwear &amp; Coats</h4>
+                  <ul class="space-y-2.5 text-[13px] text-neutral-700 font-normal tracking-normal">
+                    <li><a href="/?category=Outerwear#products" class="hover:text-accent hover:pl-1 transition-all block">Suede Wayne Moto Jacket</a></li>
+                    <li><a href="/?category=Outerwear#products" class="hover:text-accent hover:pl-1 transition-all block">Vintage Alonzo Leather</a></li>
+                    <li><a href="/?category=Outerwear#products" class="hover:text-accent hover:pl-1 transition-all block">Melton Wool Varsity</a></li>
+                    <li><a href="/?category=Outerwear#products" class="hover:text-accent hover:pl-1 transition-all block">Winter Fringe Moto</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-accent mb-3.5 pb-1.5 border-b border-neutral-100">Apparel &amp; Hoodies</h4>
+                  <ul class="space-y-2.5 text-[13px] text-neutral-700 font-normal tracking-normal">
+                    <li><a href="/?category=Apparel#products" class="hover:text-accent hover:pl-1 transition-all block">Williams Heavyweight Hoodie</a></li>
+                    <li><a href="/?category=Apparel#products" class="hover:text-accent hover:pl-1 transition-all block">Serif Crewneck Sweatshirt</a></li>
+                    <li><a href="/?category=Apparel#products" class="hover:text-accent hover:pl-1 transition-all block">Mercer Utility Cargo Pant</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="text-[11px] font-extrabold tracking-[0.18em] uppercase text-accent mb-3.5 pb-1.5 border-b border-neutral-100">Bags &amp; Accessories</h4>
+                  <ul class="space-y-2.5 text-[13px] text-neutral-700 font-normal tracking-normal">
+                    <li><a href="/?category=Accessories#products" class="hover:text-accent hover:pl-1 transition-all block">Suede Weekender Duffle</a></li>
+                    <li><a href="/?category=Accessories#products" class="hover:text-accent hover:pl-1 transition-all block">Corduroy Low-Profile Cap</a></li>
+                    <li><a href="/cart" class="hover:text-accent hover:pl-1 transition-all block">View Shopping Bag</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Center: Boxed KITH Logo -->
+      <div class="flex-shrink-0">
+        <a href="/" class="kith-boxed-logo inline-block px-3.5 py-1 border-2 border-neutral-950 bg-white text-neutral-950 text-lg sm:text-xl font-black tracking-[0.26em] uppercase hover:bg-neutral-950 hover:text-white transition">
+          KITH
+        </a>
+      </div>
+
+      <!-- Right: Auth Links & Mini-Cart -->
+      <div class="flex items-center gap-4 sm:gap-5">
+        <div id="auth-nav" class="hidden sm:flex items-center gap-4 text-[11px] font-semibold tracking-[0.16em] uppercase">
+          <a href="/login" class="hover:text-accent transition">Sign In</a>
+          <a href="/register" class="hover:text-accent transition">Register</a>
+        </div>
+
+        <a href="/cart" class="hidden sm:inline-block text-[11px] font-semibold tracking-[0.16em] uppercase hover:text-accent transition">
+          Bag
+        </a>
+
+        <!-- Shopping Bag Icon & Mini-Cart Dropdown -->
+        <div class="relative">
+          <a href="/cart" id="cart-icon-btn" class="relative flex items-center" aria-label="Shopping Bag" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span id="cart-count-badge" class="absolute -top-1.5 -right-2 bg-accent text-white text-[10px] font-extrabold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1 transition-transform">0</span>
+          </a>
+
+          <!-- Interactive Mini-Cart Panel -->
+          <div id="mini-cart" class="mini-cart-dropdown absolute top-[calc(100%+14px)] right-0 w-[min(340px,calc(100vw-32px))] bg-white text-neutral-950 border border-neutral-200 border-t-[3px] border-t-accent shadow-2xl p-5 z-[10000]">
+            <div class="flex justify-between items-center border-b border-neutral-100 pb-2.5 mb-3">
+              <h3 class="text-xs font-extrabold tracking-[0.12em] uppercase">Shopping Bag (<span id="mini-cart-qty">0</span>)</h3>
+              <a href="/cart" class="text-[11px] font-semibold underline text-neutral-600 hover:text-black">View Bag</a>
+            </div>
+            <ul id="mini-cart-items" class="max-h-60 overflow-y-auto divide-y divide-neutral-100">
+              <li class="text-xs text-neutral-500 text-center py-5">Your bag is empty</li>
+            </ul>
+            <div class="mt-3.5 pt-3 border-t border-neutral-100">
+              <div class="flex justify-between text-xs font-extrabold mb-3.5">
+                <span>Subtotal:</span>
+                <span id="mini-cart-total">$0.00</span>
+              </div>
+              <a href="/checkout" class="block w-full text-center bg-accent text-white py-2.5 text-[11px] font-bold tracking-[0.15em] uppercase hover:opacity-90 transition">
+                Proceed to Checkout &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mobile Slide-Down Menu -->
+    <nav id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 max-h-[calc(100vh-73px)] overflow-y-auto bg-white text-neutral-950 border-t border-neutral-200 shadow-xl" aria-label="Mobile Navigation">
+      <ul class="divide-y divide-neutral-100 text-xs font-bold tracking-[0.15em] uppercase">
+        <li><a href="/#products" class="block px-5 py-3.5">All Releases</a></li>
+        <li><a href="/?category=Apparel#products" class="block px-5 py-3.5">Apparel</a></li>
+        <li><a href="/?category=Outerwear#products" class="block px-5 py-3.5">Outerwear</a></li>
+        <li><a href="/?category=Footwear#products" class="block px-5 py-3.5">Footwear</a></li>
+        <li><a href="/?category=Accessories#products" class="block px-5 py-3.5">Accessories</a></li>
+        <li><a href="/cart" class="block px-5 py-3.5">Shopping Bag</a></li>
+      </ul>
+      <div id="mobile-auth-nav" class="bg-neutral-50 border-t border-neutral-200 px-5 py-3.5 flex gap-4 text-xs font-bold tracking-[0.14em] uppercase">
+        <a href="/login" class="text-neutral-900">Sign In</a>
+        <a href="/register" class="text-accent">Register</a>
+      </div>
+    </nav>
+  </header>

@@ -1,0 +1,65 @@
+<%- include("partials/header") %>
+
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-7 py-12 flex-1">
+    <div class="border-b-2 border-neutral-950 pb-4 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <span class="block text-[11px] font-bold tracking-[0.2em] text-neutral-500 uppercase">Your Selection</span>
+        <h1 class="text-2xl sm:text-3xl font-bold uppercase tracking-tight">Shopping Bag</h1>
+      </div>
+      <a href="/#products" class="text-xs font-semibold uppercase tracking-wider underline text-neutral-600 hover:text-black">
+        &larr; Continue Shopping
+      </a>
+    </div>
+
+    <!-- Empty Cart State -->
+    <div id="empty-cart-box" class="hidden bg-neutral-50 border border-neutral-200 p-12 text-center">
+      <p class="text-base font-medium text-neutral-700 mb-2">Your shopping bag is currently empty.</p>
+      <p class="text-xs text-neutral-500 mb-6">Explore our latest curated releases and add items to your bag.</p>
+      <a href="/#products" class="inline-block bg-neutral-950 text-white px-7 py-3 text-xs font-bold tracking-[0.18em] uppercase hover:bg-neutral-800 transition">
+        Shop Releases
+      </a>
+    </div>
+
+    <!-- Active Cart Grid -->
+    <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Cart Items (rendered dynamically by /js/cart.js using map()) -->
+      <section class="lg:col-span-8">
+        <div id="cart-items-container" class="divide-y divide-neutral-200 border-t border-b border-neutral-200"></div>
+      </section>
+
+      <!-- Order Summary -->
+      <aside class="lg:col-span-4">
+        <div class="bg-neutral-50 border border-neutral-200 p-6">
+          <h2 class="text-xs font-extrabold tracking-[0.18em] uppercase border-b border-neutral-200 pb-3 mb-4">
+            Order Summary
+          </h2>
+
+          <div class="space-y-3 text-sm mb-6">
+            <div class="flex justify-between text-neutral-600">
+              <span>Items (<span id="summary-item-count">0</span>)</span>
+              <span id="summary-subtotal">$0.00</span>
+            </div>
+            <div class="flex justify-between text-neutral-600">
+              <span>Estimated Shipping</span>
+              <span id="summary-shipping">$0.00</span>
+            </div>
+            <div class="flex justify-between font-bold text-base pt-3 border-t border-neutral-200">
+              <span>Total</span>
+              <span id="summary-total">$0.00</span>
+            </div>
+          </div>
+
+          <a href="/checkout" class="block w-full text-center bg-accent text-white py-3.5 text-xs font-bold tracking-[0.18em] uppercase hover:opacity-90 transition">
+            Proceed to Checkout &rarr;
+          </a>
+
+          <button id="clear-cart-btn" type="button" class="mt-3 block w-full text-center border border-neutral-300 text-neutral-700 py-2.5 text-[11px] font-bold tracking-[0.15em] uppercase hover:border-black hover:text-black transition">
+            Clear Bag
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/js/cart.js"></script>
+<%- include("partials/footer") %>

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "1",
+    "name": "Kith Williams Heavyweight Hoodie",
+    "category": "Apparel",
+    "price": 165,
+    "colour": "Charcoal Heather",
+    "image": "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=900&q=85",
+    "description": "Constructed from custom-milled 500 GSM cotton fleece with a double-layered hood, ribbed side gussets, and subtle debossed Kith serif branding.",
+    "stock": 18
+  },
+  {
+    "id": "2",
+    "name": "Kith for Salomon XT-4 OG",
+    "category": "Footwear",
+    "price": 200,
+    "colour": "Turbulence / Sharkskin",
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
+    "description": "Technical trail engineering rooted in archival heritage. Features a dual-density EVA midsole, Agile Chassis System, and breathable engineered mesh.",
+    "stock": 12
+  },
+  {
+    "id": "3",
+    "name": "Kith Suede Wayne Moto Jacket",
+    "category": "Outerwear",
+    "price": 1495,
+    "colour": "Espresso Brown",
+    "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85",
+    "description": "Crafted in Italy from supple goat nubuck suede. Fully lined in silky cupro with antiqued silver hardware and debossed branding.",
+    "stock": 6
+  },
+  {
+    "id": "4",
+    "name": "Kith Suede Weekender Duffle",
+    "category": "Accessories",
+    "price": 995,
+    "colour": "Camel Nubuck / Charcoal",
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
+    "description": "Monday Program archival silhouette. Premium Italian calf suede accented with signature chain-stitch monogram script and leather top handles.",
+    "stock": 8
+  },
+  {
+    "id": "5",
+    "name": "Vintage Leather Alonzo Jacket",
+    "category": "Outerwear",
+    "price": 1495,
+    "colour": "Washed Black",
+    "image": "https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=900&q=85",
+    "description": "Heavyweight vintage-washed calfskin tailored with a relaxed boxy silhouette, horn buttons, and smooth satin interior lining.",
+    "stock": 5
+  },
+  {
+    "id": "6",
+    "name": "Melton Wool Studded Varsity",
+    "category": "Outerwear",
+    "price": 695,
+    "colour": "Midnight Navy / Bone",
+    "image": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=85",
+    "description": "Custom 32oz melton wool body paired with grained leather sleeves, chain-stitched chest patches, and antique brass snap closures.",
+    "stock": 10
+  },
+  {
+    "id": "7",
+    "name": "Kith Serif Crewneck Sweatshirt",
+    "category": "Apparel",
+    "price": 145,
+    "colour": "Heather Oat",
+    "image": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=85",
+    "description": "450 GSM dry-touch French terry featuring high-density raised embroidery of the classic Kith Serif logo across the chest.",
+    "stock": 24
+  },
+  {
+    "id": "8",
+    "name": "Kith Vintage Court Classic Low",
+    "category": "Footwear",
+    "price": 175,
+    "colour": "Chalk White / Forest Green",
+    "image": "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=85",
+    "description": "Handcrafted in Portugal from smooth nappa leather with an off-white cupsole, custom gold foil branding, and terrycloth lining.",
+    "stock": 15
+  },
+  {
+    "id": "9",
+    "name": "Kit Harington Winter Fringe Moto",
+    "category": "Outerwear",
+    "price": 1695,
+    "colour": "Raven Black",
+    "image": "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=900&q=85",
+    "description": "Featured in the Kith Winter 2026 campaign. Hand-cut leather fringe detailing, custom quilted lining, and sterling silver hardware.",
+    "stock": 4
+  },
+  {
+    "id": "10",
+    "name": "Kith Tailored Double-Breasted Coat",
+    "category": "Outerwear",
+    "price": 1250,
+    "colour": "Charcoal Heather",
+    "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=85",
+    "description": "Pure double-faced virgin wool overcoat with sharp peak lapels, horn buttons, and deep welt pockets for timeless layering.",
+    "stock": 7
+  },
+  {
+    "id": "11",
+    "name": "Kith Mercer Utility Cargo Pant",
+    "category": "Apparel",
+    "price": 195,
+    "colour": "Olive Drab",
+    "image": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=85",
+    "description": "Relaxed-tapered silhouette cut from Japanese cotton ripstop with articulated knees, bellow cargo pockets, and adjustable drawcord cuffs.",
+    "stock": 20
+  },
+  {
+    "id": "12",
+    "name": "Kith Corduroy Low-Profile Cap",
+    "category": "Accessories",
+    "price": 65,
+    "colour": "Deep Espresso",
+    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85",
+    "description": "Six-panel unstructured silhouette crafted from fine-wale cotton corduroy with embroidered tonal Kith script and leather back strap.",
+    "stock": 30
+  }
+]

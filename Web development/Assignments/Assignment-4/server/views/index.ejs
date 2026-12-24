@@ -1,0 +1,175 @@
+<%- include("partials/header") %>
+
+  <!-- ================= 3 STACKED HERO EDITORIAL BANNERS ================= -->
+  <section class="relative w-full h-[72vh] md:h-[86vh] min-h-[520px] bg-black overflow-hidden border-b border-neutral-200">
+    <a href="#products" class="flex items-end w-full h-full text-white group">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=2400&q=90" alt="Kit Harington for Kith" class="w-full h-full object-cover object-center brightness-90 contrast-105 group-hover:scale-[1.02] transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
+      </div>
+      <div class="relative z-10 max-w-[1480px] w-full mx-auto px-5 sm:px-10 pb-12 sm:pb-16">
+        <span class="block text-[11px] tracking-[0.3em] font-semibold text-neutral-200 mb-2.5">EDITORIAL FEATURE</span>
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-[1.05] uppercase mb-4">Kit Harington for Kith Winter 2026</h1>
+        <p class="text-sm text-neutral-300 max-w-xl leading-relaxed mb-6 font-light">
+          Handcrafted fringe leather moto jackets, heavy gauge turtlenecks, and archival tailoring.
+        </p>
+        <span class="inline-block px-7 py-3 bg-white text-black text-[11px] font-bold tracking-[0.2em] uppercase group-hover:bg-neutral-200 transition">
+          Discover Collection &rarr;
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <section class="relative w-full h-[65vh] md:h-[80vh] min-h-[480px] bg-black overflow-hidden border-b border-neutral-200">
+    <a href="/?category=Accessories#products" class="flex items-end w-full h-full text-white group">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=2400&q=90" alt="Monday Program Duffle Bags" class="w-full h-full object-cover object-center brightness-90 contrast-105 group-hover:scale-[1.02] transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
+      </div>
+      <div class="relative z-10 max-w-[1480px] w-full mx-auto px-5 sm:px-10 pb-12 sm:pb-16">
+        <span class="block text-[11px] tracking-[0.3em] font-semibold text-neutral-200 mb-2.5">MONDAY PROGRAM&trade;</span>
+        <h2 class="text-3xl sm:text-5xl font-normal tracking-tight leading-[1.05] uppercase mb-4">Embroidered Suede Weekender Duffle</h2>
+        <p class="text-sm text-neutral-300 max-w-xl leading-relaxed mb-6 font-light">
+          Italian nubuck calfskin accented with bespoke chain-stitch script monogramming.
+        </p>
+        <span class="inline-block px-7 py-3 bg-white text-black text-[11px] font-bold tracking-[0.2em] uppercase group-hover:bg-neutral-200 transition">
+          Shop The Release &rarr;
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <section class="relative w-full h-[65vh] md:h-[80vh] min-h-[480px] bg-black overflow-hidden border-b border-neutral-200">
+    <a href="/?category=Outerwear#products" class="flex items-end w-full h-full text-white group">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=2400&q=90" alt="Winter Lookbook Tailoring" class="w-full h-full object-cover object-center brightness-90 contrast-105 group-hover:scale-[1.02] transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/10"></div>
+      </div>
+      <div class="relative z-10 max-w-[1480px] w-full mx-auto px-5 sm:px-10 pb-12 sm:pb-16">
+        <span class="block text-[11px] tracking-[0.3em] font-semibold text-neutral-200 mb-2.5">SEASONAL LOOKBOOK</span>
+        <h2 class="text-3xl sm:text-5xl font-normal tracking-tight leading-[1.05] uppercase mb-4">Kith Winter 2026 Lookbook</h2>
+        <p class="text-sm text-neutral-300 max-w-xl leading-relaxed mb-6 font-light">
+          Double-breasted melton overcoats, tailored flannel trousers, and minimal leather goods.
+        </p>
+        <span class="inline-block px-7 py-3 bg-white text-black text-[11px] font-bold tracking-[0.2em] uppercase group-hover:bg-neutral-200 transition">
+          View Full Lookbook &rarr;
+        </span>
+      </div>
+    </a>
+  </section>
+
+  <!-- ================= PRODUCT CATALOG SECTION (EJS SSR + FETCH FILTER) ================= -->
+  <main id="products" class="max-w-[1480px] mx-auto w-full px-4 sm:px-7 py-16 sm:py-20">
+    <div class="border-b border-neutral-200 pb-5 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="block text-[11px] tracking-[0.25em] font-bold text-neutral-500 mb-1.5">CATALOG DROPS</span>
+        <h2 class="text-2xl sm:text-3xl font-normal tracking-tight uppercase">Curated Releases</h2>
+      </div>
+
+      <!-- Category Filter Controls (calls /api/products via Fetch API + filter() + map()) -->
+      <div id="category-filters" class="flex flex-wrap gap-2">
+        <% const categories = ["All", "Apparel", "Outerwear", "Footwear", "Accessories"]; %>
+        <% categories.forEach(cat => { %>
+          <button
+            type="button"
+            data-category="<%= cat %>"
+            class="category-filter-btn px-3.5 py-1.5 text-[11px] font-bold tracking-[0.12em] uppercase border transition <%= activeCategory === cat ? 'bg-neutral-950 text-white border-neutral-950' : 'bg-white text-neutral-700 border-neutral-300 hover:border-neutral-950' %>"
+          >
+            <%= cat %>
+          </button>
+        <% }) %>
+      </div>
+    </div>
+
+    <% if (dbError) { %>
+      <div class="bg-red-50 border border-red-200 text-red-800 px-5 py-4 text-sm mb-8">
+        <strong>Database Notice:</strong> <%= dbError %>
+      </div>
+    <% } %>
+
+    <!-- Responsive Product Grid: 1 col mobile, 2 cols sm, 3 cols md, 4 cols lg -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">
+      <% if (products && products.length > 0) { %>
+        <% products.forEach(product => { %>
+          <article class="product-card flex flex-col justify-between group">
+            <a href="/product/<%= product._id %>" class="bg-[#f6f6f6] aspect-[3/4] overflow-hidden flex items-center justify-center p-6">
+              <img
+                src="<%= product.image %>"
+                alt="<%= product.name %>"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              >
+            </a>
+            <div class="mt-4">
+              <span class="block text-[10px] tracking-[0.2em] font-semibold text-neutral-500 uppercase mb-1">
+                <%= product.category %>
+              </span>
+              <h3 class="text-sm font-medium leading-snug mb-3">
+                <a href="/product/<%= product._id %>" class="hover:text-accent transition">
+                  <%= product.name %>
+                </a>
+              </h3>
+              <div class="flex justify-between items-center pt-2.5 border-t border-neutral-100">
+                <span class="text-sm font-semibold">$<%= Number(product.price).toFixed(2) %></span>
+                <button
+                  type="button"
+                  class="add-to-cart-btn text-[11px] font-bold tracking-[0.1em] uppercase text-accent border border-accent px-3 py-1.5 rounded-sm hover:bg-accent hover:text-white transition"
+                  data-id="<%= product._id %>"
+                  data-name="<%= product.name %>"
+                  data-price="<%= product.price %>"
+                  data-image="<%= product.image %>"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      <% } else if (!dbError) { %>
+        <div class="col-span-full text-center py-12 text-neutral-500 text-sm">
+          No products found in the database. Run <code class="bg-neutral-100 px-2 py-1">node seed/seedProducts.js</code> inside <code class="bg-neutral-100 px-2 py-1">server/</code> to populate products.
+        </div>
+      <% } %>
+    </div>
+  </main>
+
+  <!-- ================= POST-PRODUCT EDITORIAL SPREAD ================= -->
+  <section id="editorial" class="bg-[#fafafa] border-t border-neutral-200 py-20 px-4 sm:px-7">
+    <div class="max-w-[1480px] mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="block text-[11px] tracking-[0.25em] font-bold text-neutral-500 mb-1.5">STORYTELLING</span>
+        <h2 class="text-2xl sm:text-3xl font-normal tracking-tight uppercase">The Soho Dispatch</h2>
+        <p class="text-sm text-neutral-500 mt-2">Behind the scenes at our New York design studio and international flagship spaces.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article class="group">
+          <div class="aspect-[4/5] overflow-hidden bg-[#f6f6f6] mb-4">
+            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1000&q=80" alt="Tailoring Story" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <span class="text-[10px] font-bold tracking-[0.2em] text-neutral-500 uppercase">Story 01 &bull; Tailoring</span>
+          <h3 class="text-base font-medium uppercase my-1.5">The Heritage Palettes &amp; Textures</h3>
+          <p class="text-xs text-neutral-500 leading-relaxed">Exploring lightweight unlined suits and textured Italian wools tailored for transitional seasons.</p>
+        </article>
+
+        <article class="group">
+          <div class="aspect-[4/5] overflow-hidden bg-[#f6f6f6] mb-4">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1000&q=80" alt="Craftsmanship Story" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <span class="text-[10px] font-bold tracking-[0.2em] text-neutral-500 uppercase">Story 02 &bull; Craftsmanship</span>
+          <h3 class="text-base font-medium uppercase my-1.5">Nubuck Leathers &amp; Custom Dyeing</h3>
+          <p class="text-xs text-neutral-500 leading-relaxed">An intimate view of the Portugal atelier finishing our custom dyed Monday Program accessories.</p>
+        </article>
+
+        <article class="group">
+          <div class="aspect-[4/5] overflow-hidden bg-[#f6f6f6] mb-4">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80" alt="Flagship Design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <span class="text-[10px] font-bold tracking-[0.2em] text-neutral-500 uppercase">Story 03 &bull; Architecture</span>
+          <h3 class="text-base font-medium uppercase my-1.5">Flagship Spaces: SoHo to Paris</h3>
+          <p class="text-xs text-neutral-500 leading-relaxed">How our interior architecture integrates Italian travertine and custom sneaker cast displays.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<%- include("partials/footer") %>
